@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.theme-1 {
+  background: #3b4664;
+}
+
+body.theme-2 {
+  background:#388187;
+}
+
+.calculator {
+  width: 340px;
+  padding: 20px;
+  border-radius: 16px;
+
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+}
+
+.theme-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.theme-numbers {
+  display: flex;
+  justify-content: space-between;
+  width: 60px;
+  margin-bottom: 5px;
+}
+
+
+.switch {
+  width: 60px;
+  height: 22px;
+  background: #252d44;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+}
+
+.circle {
+  width: 16px;
+  height: 16px;
+  background: #d13f30;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  transition: left 0.3s;
+}
+
+
+.display {
+  background: #181f32;
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: right;
+  font-size: 32px;
+  margin-bottom: 20px;
+  border: solid ;
+}
+
+
+.buttons {
+  background: #252d44;
+  padding: 20px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  border: solid;
+}
+
+.btn {
+  padding: 18px;
+  font-size: 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+
+.theme-1 .buttons {
+  background: #252d44;
+}
+.theme-1 .btn {
+  background: #eae3db;
+  color: #434a59;
+  box-shadow: 0 4px #b4a597;
+}
+.theme-1 .del,
+.theme-1 .reset {
+  background: #647299;
+  color: white;
+  box-shadow: 0 4px #414e73;
+}
+.theme-1 .equals {
+  background: #d13f30;
+  color: white;
+  box-shadow: 0 4px #91261a;
+}
+
+
+.theme-2 .display {
+  background: #eeeeee;
+  color: #36362c;
+}
+.theme-2 .buttons {
+  background: #d1cccc;
+}
+.theme-2 .btn {
+  background: #e5e4e1;
+  color: #36362c;
+  box-shadow: 0 4px #a69d91;
+}
+.theme-2 .del,
+.theme-2 .reset {
+  background: #388187;
+  color: white;
+  box-shadow: 0 4px #1c6166;
+}
+.theme-2 .equals {
+  background: #c85402;
+  color: white;
+  box-shadow: 0 4px #873901;
+}
+
+.btn:active{
+opacity: 0.7;
+}
+
+
+.reset {
+  grid-column: span 2;
+}
+.equals {
+  grid-column: span 2;
+}
+</style>
+</head>
+
+<body class="theme-1">
+
+<div class="calculator">
+
+  <div class="header">
+    <h2>calc</h2>
+
+    <div class="theme-switch">
+      <span>THEME</span>
+
+      <div class="theme-control">
+        <div class="theme-numbers">
+          <span>1</span><span>2</span><span>3</span>
+        </div>
+        <div class="switch" id="switch">
+          <div class="circle" id="circle"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="display" id="display">0</div>
+
+  <div class="buttons">
+    <button class="btn">7</button>
+    <button class="btn">8</button>
+    <button class="btn">9</button>
+    <button class="btn del">DEL</button>
+
+    <button class="btn">4</button>
+    <button class="btn">5</button>
+    <button class="btn">6</button>
+    <button class="btn">+</button>
+
+    <button class="btn">1</button>
+    <button class="btn">2</button>
+    <button class="btn">3</button>
+    <button class="btn">-</button>
+
+    <button class="btn">.</button>
+    <button class="btn">0</button>
+    <button class="btn">/</button>
+    <button class="btn">x</button>
+
+    <button class="btn reset">RESET</button>
+    <button class="btn equals">=</button>
+  </div>
+</div>
+
+
+<script>
+let display = document.getElementById('display');
+let buttons = document.querySelectorAll('.btn');
+let input = '';
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    let value = btn.textContent;
+
+    if (value === 'RESET') {
+      input = '';
+      display.textContent = '0';
+    } 
+    else if (value === 'DEL') {
+      input = input.slice(0, -1);
+      display.textContent = input || '0';
+    } 
+    else if (value === '=') {
+      try {
+        input = eval(input.replace('x', '*')).toString();
+        display.textContent = input;
+      } catch {
+        display.textContent = 'Error';
+        input = '';
+      }
+    } 
+    else {
+      input += value;
+      display.textContent = input;
+    }
+  });
+});
+
+
+let currentTheme = 1;
+const circle = document.getElementById('circle');
+const switcher = document.getElementById('switch');
+
+switcher.addEventListener('click', () => {
+  document.body.classList.remove('theme-1', 'theme-2');
+
+  currentTheme++;
+  if (currentTheme > 2) currentTheme = 1;
+
+  document.body.classList.add(`theme-${currentTheme}`);
+
+  if (currentTheme === 1) circle.style.left = '4px';
+  if (currentTheme === 2) circle.style.left = '22px';
+});
+</script>
+
+</body>
+</html>
